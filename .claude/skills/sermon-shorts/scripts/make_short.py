@@ -12,7 +12,7 @@
   python3 make_short.py 원본.mp4 --start 12:30 --end 13:30 -o short.mp4 \
       --title "새 계명|요한복음 13:34-35" \
       [--transcript transcript.json] [--srt 수정자막.srt]
-      [--logo 로고.svg|png] [--zoom 1.35] [--xoff 0] [--yoff -0.12]
+      [--logo 로고.svg|png] [--zoom 1.55] [--xoff 0] [--yoff 0.02]
   제목 줄바꿈은 | 로 구분.
 """
 import argparse, math, os, random, re, subprocess, tempfile
@@ -176,9 +176,9 @@ def main():
     ap.add_argument("--title", default="", help="줄바꿈은 |")
     ap.add_argument("--church", default="", help="로고 옆에 글자도 넣을 때")
     ap.add_argument("--logo", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "myungmoon-logo.svg"))
-    ap.add_argument("--zoom", type=float, default=1.35, help="설교자 확대 배율")
+    ap.add_argument("--zoom", type=float, default=1.55, help="설교자 확대 배율")
     ap.add_argument("--xoff", type=float, default=0.0, help="좌우 위치 보정(-0.5~0.5)")
-    ap.add_argument("--yoff", type=float, default=-0.12, help="상하 위치 보정")
+    ap.add_argument("--yoff", type=float, default=0.02, help="상하 위치 보정")
     ap.add_argument("--model", default="medium")
     ap.add_argument("--srt", help="수정한 자막 파일로 다시 렌더")
     ap.add_argument("--transcript", help="transcribe.py 결과 json (있으면 Whisper 재실행 생략)")

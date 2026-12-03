@@ -12,7 +12,7 @@ description: 명문교회(이대식 담임목사) 설교 영상을 1분 세로 �
 │  상단: 본문/설교 제목  │  흰색 굵은 2줄 + 그림자 (예: "새 계명" / "요한복음 13:34-35")
 ├──────────────────────┤
 │                      │
-│   설교자 클로즈업      │  원본 1.35배 확대, 살짝 위로 (yoff -0.12)
+│   설교자 클로즈업      │  원본 1.55배 확대 (yoff 0.02)
 │                      │
 │  [ 남색 박스 자막 ]    │  처음부터 끝까지 계속 나오는 말 자막, 한 줄 최대 11자
 ├──────────────────────┤
@@ -75,3 +75,13 @@ pip install -q faster-whisper "av==15.1.0" cairosvg
 ## 참고
 - 명문교회 촬영 구도: 강대상 뒤 설교자가 화면 중앙, 상반신. 녹색 계열 배경에 "일어나라 빛을 발하라" 레터링이 있다.
 - 화면 영역(px): 상단 제목 0~500, 영상 500~1680, 하단 로고 1680~1920.
+
+## Claude 사용량 아끼기: GitHub Actions로 실행
+무거운 작업(다운로드, 받아쓰기, 렌더링)은 `.github/workflows/sermon-shorts.yml`이 GitHub 서버에서 처리한다. Claude는 구간과 제목 고르기에만 쓴다.
+
+1. GitHub → Actions → **Sermon Shorts (설교 쇼츠)** → Run workflow
+   - `mode=draft`, `drive=드라이브 링크` 로 실행한다.
+   - 결과 zip의 `draft.txt`를 Claude에 붙여 넣고 "쇼츠 구간 추천해줘"라고 요청한다.
+2. 같은 화면에서 `mode=short`, `start`, `end`, `title`을 넣고 실행한다.
+   - 결과 zip에 `short.mp4`, `short.srt`, `check.png`가 들어 있다.
+- workflow_dispatch 버튼은 이 파일이 **기본 브랜치(main)** 에 있어야 나타난다.
