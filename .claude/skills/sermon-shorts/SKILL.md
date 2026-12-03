@@ -44,13 +44,15 @@ pip install -q faster-whisper "av==15.1.0" cairosvg
    - 다 받으면 공유를 다시 "제한됨"으로 돌려도 된다고 알려 준다.
    - 유튜브에서 직접 받는 것은 이 환경에서 막혀 있다 (googlevideo 호스트).
 
-2. **설교 전체 받아쓰기** (백그라운드)
+2. **구간 고르기용 빠른 초안** (백그라운드, 컷 먼저 → 자막 나중)
    ```bash
-   HF_HUB_DISABLE_XET=1 nohup python3 scripts/transcribe.py sermon.mp4 transcript.txt transcript.json > transcribe.log 2>&1 &
+   HF_HUB_DISABLE_XET=1 nohup python3 scripts/transcribe.py sermon.mp4 draft.txt draft.json small > draft.log 2>&1 &
    ```
-   40분 설교면 30~40분 걸린다. 끝나면 로그에 `DONE`이 찍힌다.
+   - small 모델로 설교 전체를 빠르게 받아쓴다. 내용 파악과 구간 선택용이며, 끝나면 로그에 `DONE`이 찍힌다.
+   - 사용자가 구간을 이미 정했으면 이 단계를 건너뛴다.
+   - medium으로 설교 전체를 돌리지 않는다 (약 1시간 소요).
 
-3. **구간과 제목 추천**: `transcript.txt`를 읽고 55~65초 구간 2~3개를 고른다.
+3. **구간과 제목 추천**: `draft.txt`를 읽고 55~65초 구간 2~3개를 고른다.
    - 기준: 한 가지 메시지로 완결되는 구간, 첫 3초 안에 질문이나 강한 문장, 예화나 결론부. 인사·광고·기도 부분은 제외한다.
    - 상단 제목: 기본은 **설교(본문) 제목 + 성경 구절**이다. 사용자가 원하면 구간의 결론 한 문장을 단정형 2줄로 쓴다 (예: "기도하는 사람은 / 망하지 않습니다").
    - 유튜브 제목은 `질문/핵심 한 줄 | 명문교회 이대식 목사 설교 #shorts`
@@ -59,8 +61,9 @@ pip install -q faster-whisper "av==15.1.0" cairosvg
 4. **렌더링**
    ```bash
    python3 scripts/make_short.py sermon.mp4 --start 25:10 --end 26:08 -o short1.mp4 \
-       --title "새 계명|요한복음 13:34-35" --transcript transcript.json
+       --title "새 계명|요한복음 13:34-35"
    ```
+   - `--transcript` 없이 실행하면 고른 1분 구간만 medium 모델로 정확하게 받아쓴다 (1~2분 소요).
    - 자막 오탈자는 생성된 `short1.srt`를 고친 뒤 `--srt short1.srt`로 다시 렌더링한다.
    - 확인용으로 중간 프레임 하나를 뽑아 직접 본다. 구도가 어긋나면 `--zoom`, `--xoff`, `--yoff`로 맞춘다.
      ```bash
